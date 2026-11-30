@@ -87,6 +87,22 @@
   })();
   mq.addEventListener('change', tapFix);
 
+  // Dissolve between pages: fade the current page out, then navigate (new page fades in via CSS)
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function (e) {
+    if (reduceMotion || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (a.hasAttribute('data-back')) { document.documentElement.classList.add('rsp-leaving'); return; } // site's own back-navigation
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+    if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname)) return;
+    if (u.pathname === location.pathname) return; // same-page #anchors scroll as before
+    e.preventDefault();
+    document.documentElement.classList.add('rsp-leaving');
+    setTimeout(function () { location.href = u.href; }, 260);
+  });
+  addEventListener('pageshow', function () { document.documentElement.classList.remove('rsp-leaving'); });
+
   // Faster page switches: fetch the menu pages in the background once this page is idle,
   // and fetch any other page as soon as a visitor starts pressing its link.
   var fetched = {};

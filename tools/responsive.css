@@ -7,6 +7,12 @@ img:not([style*="height"]) { height: auto; }
 p, li, dd, dt, h1, h2, h3, h4, blockquote { overflow-wrap: break-word; }
 html, body { overflow-x: clip; }
 
+/* Dissolve between pages */
+@keyframes rspFadeIn { from { opacity: 0; } to { opacity: 1; } }
+body { animation: rspFadeIn 350ms ease both; }
+html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } html.rsp-leaving body { transition: none; } }
+
 /* Menu button (hidden on wide screens) */
 #rsp-menu-btn { display: none; }
 

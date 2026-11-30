@@ -1,6 +1,7 @@
 (function () {
   if (window.__rspInit) return; window.__rspInit = 1;
   var mq = matchMedia('(max-width: 767px)');
+  var mqNav = matchMedia('(max-width: 639px)');
   var ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
@@ -35,7 +36,7 @@
     if (!pill.contains(e.target) || (e.target.closest && e.target.closest('nav a'))) setOpen(false);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-  mq.addEventListener('change', function () { if (!mq.matches) setOpen(false); });
+  mqNav.addEventListener('change', function () { if (!mqNav.matches) setOpen(false); });
   new MutationObserver(function () { ensureBtn(); }).observe(document.documentElement, { childList: true, subtree: true });
 
   // Tap targets at least 44px tall on small screens
@@ -48,6 +49,7 @@
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (el.closest('p, li, dd, blockquote')) continue; // links inside running text
+      if (el.closest('header')) continue; // keep the menu bar its original height
       var r = el.getBoundingClientRect();
       if (!r.width || r.height >= 44) continue;
       var cs = getComputedStyle(el);

@@ -3,7 +3,8 @@
 /* All widths */
 img { max-width: 100% !important; }
 img:not([style*="height"]) { height: auto; }
-p, li, dd, dt, h1, h2, h3, h4, blockquote { white-space: normal !important; overflow-wrap: anywhere; }
+:is(p, li, dd, dt, h1, h2, h3, h4, blockquote)[style*="nowrap"] { white-space: normal !important; }
+p, li, dd, dt, h1, h2, h3, h4, blockquote { overflow-wrap: break-word; }
 html, body { overflow-x: clip; }
 
 /* Menu button (hidden on wide screens) */

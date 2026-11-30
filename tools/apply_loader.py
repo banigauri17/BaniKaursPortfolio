@@ -27,6 +27,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     outer = s[:m]
     if MARK in outer:
         outer = re.sub(re.escape(MARK) + r'.*?</script>\n', '', outer, flags=re.S)
+    # STRIP the export's placeholder art and label entirely
+    outer = re.sub(r'(<div id="__bundler_thumbnail">).*?(</div>)', r'\1\2', outer, count=1, flags=re.S)
+    outer = re.sub(r'\s*<div id="__bundler_loading">[^<]*</div>', '', outer, count=1)
     k = outer.find('</head>')
     outer = outer[:k] + HEAD + outer[k:]
     open(f, 'w', encoding='utf-8').write(outer + s[m:])

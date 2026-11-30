@@ -10,7 +10,8 @@ ROOT = os.path.dirname(HERE)
 CSS = open(os.path.join(HERE, 'responsive.css'), encoding='utf-8').read()
 JS = open(os.path.join(HERE, 'responsive.js'), encoding='utf-8').read()
 TAG = '<script type="__bundler/template">'
-BLOCK = ('<style id="rsp-css">' + CSS + '</style>\n'
+ICON = re.search(r'<link rel="icon"[^>]*>', open(os.path.join(HERE, 'apply_loader.py'), encoding='utf-8').read()).group(0)
+BLOCK = (ICON.replace('<link ', '<link id="rsp-icon" ') + '\n' + '<style id="rsp-css">' + CSS + '</style>\n'
          '<script id="rsp-js">' + JS + '</script>\n')
 
 for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
@@ -23,6 +24,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     # remove earlier injections
     t = re.sub(r'<style id="(mobile-nav-fix|rsp-css)">.*?</style>\n?', '', t, flags=re.S)
     t = re.sub(r'<script id="rsp-js">.*?</script>\n?', '', t, flags=re.S)
+    t = re.sub(r'<link id="rsp-icon"[^>]*>\n?', '', t)
     k = t.find('</head>')
     assert k > 0, f
     t = t[:k] + BLOCK + t[k:]

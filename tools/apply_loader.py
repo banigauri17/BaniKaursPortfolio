@@ -8,6 +8,7 @@ import glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARK = '<!-- rsp-loader -->'
 HEAD = MARK + '''
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%236D5BB8%27/%3E%3Ccircle cx=%2757%27 cy=%2760%27 r=%2715%27 fill=%27none%27 stroke=%27%233DF58B%27 stroke-width=%2711%27/%3E%3Crect x=%2730%27 y=%2718%27 width=%2711%27 height=%2764%27 rx=%275.5%27 fill=%27%23FFFFFF%27/%3E%3C/svg%3E">
   <style id="rsp-loader">
     html, body { background: #FFFFFF !important; }
     html.rsp-dark, html.rsp-dark body { background: #181818 !important; }

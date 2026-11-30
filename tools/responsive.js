@@ -86,4 +86,24 @@
     if (++tries < 300) setTimeout(poll, 50);
   })();
   mq.addEventListener('change', tapFix);
+
+  // Faster page switches: fetch the menu pages in the background once this page is idle,
+  // and fetch any other page as soon as a visitor starts pressing its link.
+  var fetched = {};
+  function prefetch(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname) || u.pathname === location.pathname) return;
+      if (fetched[u.pathname]) return; fetched[u.pathname] = 1;
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.pathname; document.head.appendChild(l);
+    } catch (e) {}
+  }
+  var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 2500); };
+  setTimeout(function () { idle(function () { prefetch('index.html'); prefetch('about.html'); }); }, 3000);
+  ['pointerdown', 'touchstart', 'mouseover'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a) prefetch(a.getAttribute('href'));
+    }, { passive: true });
+  });
 })();

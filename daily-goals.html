@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       }
     };
     stripPins(doc);
-    document.documentElement.replaceWith(doc.documentElement);
+    const __keepTitle = document.title; document.documentElement.replaceWith(doc.documentElement); if (__keepTitle) document.title = __keepTitle;
 
     // Resolve page-frame markers: mint this document's own blob for each
     // framed page — from local text when this is the root, otherwise by

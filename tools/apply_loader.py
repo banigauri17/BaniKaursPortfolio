@@ -19,7 +19,7 @@ HEAD = MARK + '''
   <script>try{if(localStorage.getItem('bkg-theme')==='dark')document.documentElement.className+=' rsp-dark'}catch(e){}</script>
 '''
 
-for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+for f in sorted(glob.glob(os.path.join(ROOT, '_bundles', '*.html'))):
     s = open(f, encoding='utf-8').read()
     m = s.find('<script type="__bundler/manifest">')
     if m < 0:

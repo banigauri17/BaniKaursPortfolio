@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="width: 100%; max-width: 270px; margin: 0 auto; padding: 18px {{ pr }} 0 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif">
+  <div style="position: relative; background: #FFFFFF; border: 1.5px solid #CFC8EC; border-radius: 16px; padding: 32px 16px 18px; display: flex; flex-direction: column; gap: 12px; align-items: center">
+    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); padding: 7px 26px; border-radius: 6px; background: #6D5BB8; color: #FFFFFF; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap">{{ title }}</div>
+    <sc-if value="{{ m.title }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; top: -10px; left: calc(100% + 2px); display: flex; align-items: center"><span style="width: 22px; border-top: 1px dashed #8A8A8A"></span><span style="width: 20px; height: 20px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 11px; font-weight: 600; display: grid; place-items: center">{{ m.title }}</span></div>
+    </sc-if>
+    <sc-if value="{{ close }}" hint-placeholder-val="{{ false }}">
+      <span style="position: absolute; top: -13px; right: -13px; width: 28px; height: 28px; border-radius: 50%; background: #D94A4A; box-shadow: inset 0 -3px 0 #A83232; color: #FFFFFF; font-size: 13px; display: grid; place-items: center">✕</span>
+    </sc-if>
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+      <div style="position: relative; width: 100%; display: flex; justify-content: center">
+        <sc-if value="{{ r.isArt }}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; width: 100%; height: 84px; border-radius: 10px; background: #EEF0F4; display: grid; place-items: center; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; color: #8A8A8A">ART
+            <sc-if value="{{ r.badge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -10px; right: -10px; width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid #6D5BB8; color: #4B3E8C; font-size: 10.5px; font-weight: 600; letter-spacing: 0; display: grid; place-items: center">{{ r.badge }}</span></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ r.isText }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 11px; color: #4A4A4A; text-align: center; line-height: 1.4">Short line, <span style="color: #6D5BB8; font-weight: 700">keyword</span></div>
+        </sc-if>
+        <sc-if value="{{ r.isAmount }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 4px 14px; border-radius: 6px; border: 1.5px solid #6D5BB8; background: transparent; color: #4B3E8C; font-size: 11px; font-weight: 600">{{ r.v }}</div>
+        </sc-if>
+        <sc-if value="{{ r.isTimer }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 4px 12px; border-radius: 999px; background: #EDEAF7; color: #4B3E8C; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.v }}</div>
+        </sc-if>
+        <sc-if value="{{ r.isBar }}" hint-placeholder-val="{{ false }}">
+          <div style="width: 100%; display: flex; align-items: center; gap: 4px"><div style="flex: 1; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #6D5BB8 45%, #E4E7EB 45%)"></div><span style="width: 14px; height: 14px; border-radius: 4px; background: #CFC8EC"></span></div>
+        </sc-if>
+        <sc-if value="{{ r.isStrike }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 12px; color: #8A8A8A; text-decoration: line-through">{{ r.v }}</div>
+        </sc-if>
+        <sc-if value="{{ r.isCta }}" hint-placeholder-val="{{ false }}">
+          <div style="width: 78%; padding: 10px 0; border-radius: 999px; background: #6D5BB8; color: #FFFFFF; font-size: 12px; font-weight: 600; text-align: center">{{ r.v }}</div>
+        </sc-if>
+        <sc-if value="{{ r.mark }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; top: 50%; left: calc(100% + 18px); transform: translateY(-50%); display: flex; align-items: center"><span style="width: 22px; border-top: 1px dashed #8A8A8A"></span><span style="width: 20px; height: 20px; border-radius: 50%; background: #111111; color: #FFFFFF; font-size: 11px; font-weight: 600; display: grid; place-items: center">{{ r.mark }}</span></div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:340,&quot;height&quot;:420},&quot;kind&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;grant&quot;,&quot;sale&quot;,&quot;start&quot;,&quot;end&quot;,&quot;progress&quot;,&quot;forced&quot;,&quot;unforced&quot;],&quot;default&quot;:&quot;sale&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const A = (badge, mark) => ({ t: 'art', badge, mark });
+const T = mark => ({ t: 'text', mark });
+const V = (t, v, mark) => ({ t, v, mark });
+const KINDS = {
+  grant: { title: 'Reward', m: { title: 1 }, rows: [T(2), A(), V('amount', '+10', 3), V('cta', 'Claim')] },
+  sale: { title: 'Sale', close: true, rows: [V('timer', '◷ 01:10:12', 1), A('50%', 2), V('amount', '+10'), T(), V('strike', '$100', 3), V('cta', '$10')] },
+  start: { title: 'Event', close: true, m: { title: 1 }, rows: [A(), T(2), V('timer', '◷ 02:10:10', 3), V('cta', 'Start')] },
+  end: { title: 'Event', close: true, m: { title: 1 }, rows: [A(), T(3), V('timer', 'Finished', 2), V('cta', 'Claim')] },
+  progress: { title: 'Event', close: true, rows: [V('timer', '◷ 02:10:10', 1), A(), T(), V('bar', '', 2), V('cta', 'Continue')] },
+  forced: { title: 'Grant', rows: [T(), A(), V('amount', '+10'), V('cta', 'Claim')] },
+  unforced: { title: 'Info', close: true, rows: [A(), T(), V('cta', 'OK')] }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const k = KINDS[this.props.kind] || KINDS.grant;
+    const plain = !!this.props.plain;
+    return {
+      title: k.title, close: !!k.close, m: plain ? {} : (k.m || {}), pr: plain ? '0' : '44px',
+      rows: k.rows.map(r => ({ ...r, mark: plain ? 0 : (r.mark || 0), isArt: r.t === 'art', isText: r.t === 'text', isAmount: r.t === 'amount', isTimer: r.t === 'timer', isBar: r.t === 'bar', isStrike: r.t === 'strike', isCta: r.t === 'cta' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

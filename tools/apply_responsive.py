@@ -14,7 +14,7 @@ ICON = re.search(r'<link rel="icon"[^>]*>', open(os.path.join(HERE, 'apply_loade
 BLOCK = (ICON.replace('<link ', '<link id="rsp-icon" ') + '\n' + '<style id="rsp-css">' + CSS + '</style>\n'
          '<script id="rsp-js">' + JS + '</script>\n')
 
-for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+for f in sorted(glob.glob(os.path.join(ROOT, '_bundles', '*.html'))):
     s = open(f, encoding='utf-8').read()
     i = s.find(TAG)
     if i < 0:

@@ -564,7 +564,7 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
 
   <section data-reveal="" style="max-width: 1080px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) clamp(20px, 4vw, 40px) 0">
     <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6D5BB8">Key Design Decisions</div>
-    <h2 style="font-weight: 500; font-size: clamp(28px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.032em; margin: 20px 0 0">Five decisions.</h2>
+    <h2 style="font-weight: 500; font-size: clamp(28px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.032em; margin: 20px 0 0">Five key decisions</h2>
   </section>
 
   <sc-for list="{{ decisions }}" as="d" hint-placeholder-count="5">
@@ -587,7 +587,7 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
         </div>
         <div style="border: 1px solid #E4E7EB; border-radius: 16px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px">
           <div>
-            <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #111111; margin-bottom: 10px">Rationale</div>
+            <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #111111; margin-bottom: 10px">Why</div>
             <p style="margin: 0; font-size: 14.5px; line-height: 1.62; color: #6B6B6B">{{ d.r }}</p>
           </div>
           <div>
@@ -782,31 +782,31 @@ const VALIDATED = [
   { t: 'Consistent hue → perceived coherence', b: 'Eliminating unpredictable board colour changes produced a coherent game world.' }
 ];
 const DECISIONS = [
-  { n: 'Decision 01', t: 'Colour architecture', s: 'From five colour sets to six, with consistent country-to-background mapping.',
-    p: 'Five UI colour sets were mapped to background tones without consistent logic, producing contrast ratios as low as 2.1:1, below our internal guideline of 2.4:1.',
-    d: 'Six new colour sets with structured mapping. I rebuilt the colour architecture and documented the rules, tying each set to specific background tones and country progressions.',
-    r: 'Applied from first launch, so both new and returning players experienced it. Required thinking about hierarchy across the full country progression, not per screen.',
-    o: 'The system provided the rules; individual backgrounds still needed Photoshop adjustments for edge cases. The spec accounted for this explicitly rather than assuming the system would handle everything automatically.' },
-  { n: 'Decision 02', t: 'Background system', s: 'From subjective image selection to a split-complementary background system.',
-    p: 'Backgrounds changed as players moved through countries. Without guidelines they were selected without consistent rules, leading to unpredictable readability of UI elements on top.',
-    d: "I established background guidelines using a split-complementary colour direction (high contrast without being harsh), covering background images across the game's country progression.",
-    r: 'Backgrounds needed to add atmosphere without competing with the puzzle. The guidelines required backgrounds to complement mapped UI colours, keep controls readable, and allow dark overlays in control panels where needed.',
-    o: "The guidelines reduced subjective decisions but didn't eliminate them. Some images still needed adjustment. The system made those adjustments principled rather than arbitrary." },
-  { n: 'Decision 03', t: 'Main Puzzle', s: 'White grid → beige tones, rounded shapes, updated art style.',
-    p: 'White puzzle and answer grids created eye strain during extended sessions. Square shapes across both information containers and interactive buttons made it harder to distinguish between the two.',
-    d: 'Beige-toned grids, rounded answer titles, circular letter tiles, and updated art styles across all buttons. The answer-reveal animation was updated too.',
-    r: 'Rounded shapes create a clear visual distinction between information containers and interactive controls. Beige is softer than white for long sessions.',
-    o: "The W2e button required a copy change ('GET' → 'Get') to fit the new button dimensions: a minor but necessary adjustment driven by the new visual treatment." },
-  { n: 'Decision 04', t: 'Pop-ups', s: 'Removing the dark shaded header treatment across all pop-ups.',
-    p: 'Pop-ups used a dark shaded background behind title text, a treatment that worked with the old colours but became a visual anomaly against the new UI colour sets.',
-    d: 'I removed the dark shaded header treatment throughout the game, aligning pop-up style with the new art direction and improving text readability on the new colour palette.',
-    r: 'A treatment that made sense in the old system could actively work against readability in the new one. Removing it was a necessary consistency call, not a cosmetic preference.',
-    o: 'The change required updating every pop-up in the game, requiring coordination with art and animation to update all affected assets in scope.' },
-  { n: 'Decision 05', t: 'Daily Challenge, Outro & Home', s: 'Extending the redesign across the full game.',
-    p: 'The Daily Challenge had a different visual treatment from the Main Puzzle. Outro CTAs and home screen elements also used inconsistent styles, so the experience felt fragmented across core gameplay.',
-    d: 'I aligned the Daily Challenge answer board, grid and buttons with the Main Puzzle redesign, and updated CTAs on the Outro and Home Screen to match.',
-    r: 'Visual fragmentation across screens players visit in sequence creates unnecessary cognitive friction. A shared language reduces that friction and reinforces the redesign as a coherent experience rather than a set of screen-level improvements.',
-    o: 'Technical constraints from the PSPN team prevented changes to icon sizing on the Quest Center screen. Rather than present the design as fully resolved, I documented the limitation and communicated it to the team explicitly.' }
+  { n: 'Decision 01', t: "Colour architecture", s: "From 5 colour sets to 6, each tied to a background.",
+    p: "The 5 colour sets had no clear rules, so contrast dropped to 2.1:1.",
+    d: "I made 6 new colour sets, each matched to a background and country.",
+    r: "Hierarchy had to work across the whole game, not one screen at a time.",
+    o: "A few backgrounds still needed small manual fixes." },
+  { n: 'Decision 02', t: "Background system", s: "From picking images by eye to clear background rules.",
+    p: "Backgrounds were chosen with no rules, so text and buttons on top were sometimes hard to read.",
+    d: "I set background guidelines using split-complementary colours: strong contrast without being harsh.",
+    r: "Backgrounds should add mood without competing with the puzzle.",
+    o: "Some images still needed tweaks, but now there was a rule to follow." },
+  { n: 'Decision 03', t: "Main puzzle", s: "White grid → beige, with rounded shapes.",
+    p: "The bright white grid was tiring, and buttons looked the same as information boxes.",
+    d: "Beige grids, rounded answer tiles, circular letter tiles and refreshed buttons.",
+    r: "Rounded shapes signal “tap me”, and beige is softer for long sessions.",
+    o: "One button label had to be shortened to fit the new size." },
+  { n: 'Decision 04', t: "Pop-ups", s: "Removed the dark header bars.",
+    p: "The dark header bars clashed with the new colours.",
+    d: "I removed them from every pop-up.",
+    r: "Text was easier to read and the style matched the new look.",
+    o: "Every pop-up needed updating, with help from art and animation." },
+  { n: 'Decision 05', t: "Daily Challenge, Outro and Home", s: "Took the redesign across the whole game.",
+    p: "These screens still used the old style, so the game felt inconsistent.",
+    d: "I updated them to match the new puzzle design.",
+    r: "Players move through these screens in a row, so they should feel like one game.",
+    o: "A technical limit meant one screen’s icons couldn’t change, so I documented it and flagged it to the team." }
 ];
 const COMPS = [
   { l: 'Puzzle grid', b: '2.1:1', a: '5.3:1', d: 'Contrast ratio. Target 4.5:1 minimum.' },

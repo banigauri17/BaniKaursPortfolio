@@ -458,7 +458,7 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
       <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8A8A">The problem</div>
       <h2 style="font-weight: 500; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.2; letter-spacing: -0.022em; margin: 12px 0 0">Nothing on the puzzle screen told players where to look</h2>
     </div>
-    <p style="font-size: 18px; line-height: 1.65; margin: 0; max-width: 50ch">WTS trailed the rest of the portfolio on level completions, and drop-off was rising. On the puzzle screen, tiles, paths and CTAs all carried the same visual weight, because colour had been chosen screen by screen with no shared rules. Contrast fell as low as 2.08:1 against an internal guideline of 2.4:1.</p>
+    <p style="font-size: 18px; line-height: 1.65; margin: 0; max-width: 50ch">WTS trailed the rest of the portfolio on level completions, and drop-off was rising. On the puzzle screen, tiles, paths and CTAs all carried the same visual weight, because colour had been chosen screen by screen with no shared rules. Contrast fell as low as 2.1:1, below our internal guideline of 2.4:1.</p>
   </section>
 
   <section data-reveal="" style="max-width: 1080px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) clamp(20px, 4vw, 40px) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 56px; align-items: start">
@@ -524,11 +524,11 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
   <section data-reveal="" style="max-width: 1080px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) clamp(20px, 4vw, 40px) 0">
     <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8A8A">The insight</div>
     <h2 style="font-weight: 500; font-size: clamp(28px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.032em; margin: 20px 0 0; max-width: 22ch">Colour as a system of measurable rules, not isolated visual choices</h2>
-    <p style="font-size: 18px; line-height: 1.65; margin: 28px 0 0; max-width: 54ch; color: #6B6B6B">HSB isolates visual weight precisely. Colour decisions became engineering contracts, not creative calls.</p>
+    <p style="font-size: 18px; line-height: 1.65; margin: 28px 0 0; max-width: 54ch; color: #6B6B6B">HSB isolates visual weight precisely.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; margin: 48px 0 0">
       <div style="padding-top: 18px; border-top: 1px solid #E4E7EB">
         <h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #6D5BB8">The attention spectrum</h3>
-        <p style="margin: 8px 0 0; font-size: 14.5px; line-height: 1.62; color: #6B6B6B">Backgrounds: minimum S, maximum B. High-S values reserved for elements that must command attention. Each hierarchy level maps to a coordinate.</p>
+        <p style="margin: 8px 0 0; font-size: 14.5px; line-height: 1.62; color: #6B6B6B">Backgrounds: minimum S, maximum B. High-S values reserved for elements that must command attention.</p>
       </div>
       <div style="padding-top: 18px; border-top: 1px solid #E4E7EB">
         <h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #6D5BB8">Split-complementary harmony</h3>
@@ -548,7 +548,6 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
     </div>
     <div>
       <p style="font-size: 18px; line-height: 1.65; margin: 0 0 22px; max-width: 50ch">Before defining the token system, I ran a build-over-build evaluation on the core gameplay surface, comparing the redesigned build against the previous one, to check whether hierarchy changes would move session and revenue metrics.</p>
-      <p style="font-size: 18px; line-height: 1.65; margin: 0; max-width: 50ch">Post-launch session trends moved in the right direction.</p>
       <div style="background: #F1F4F7; border-radius: 16px; padding: 32px; margin: 24px 0 0">
         <div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6D5BB8; margin-bottom: 20px">What the evaluation validated</div>
         <div style="display: flex; flex-direction: column; gap: 1px; background: #DCE0E6; border-top: 1px solid #DCE0E6; border-bottom: 1px solid #DCE0E6">
@@ -661,8 +660,8 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
         <div style="background: #FFFFFF; padding: 20px">
           <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 10px">{{ c.l }}</div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 6px">
-            <span style="font-size: 20px; font-weight: 500; color: #C2413F; letter-spacing: -0.03em">{{ c.b }}</span>
-            <span style="font-size: 11px; color: #8A8A8A">→</span>
+            <sc-if value="{{ c.b }}"><span style="font-size: 20px; font-weight: 500; color: #C2413F; letter-spacing: -0.03em">{{ c.b }}</span>
+            <span style="font-size: 11px; color: #8A8A8A">→</span></sc-if>
             <span style="font-size: 20px; font-weight: 500; color: #6D5BB8; letter-spacing: -0.03em">{{ c.a }}</span>
           </div>
           <div style="font-size: 13px; color: #6B6B6B; line-height: 1.5">{{ c.d }}</div>
@@ -677,9 +676,9 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
       <h2 style="font-weight: 500; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.2; letter-spacing: -0.022em; margin: 12px 0 0">What engineering actually received</h2>
     </div>
     <div>
-      <p style="font-size: 18px; line-height: 1.65; margin: 0; max-width: 50ch">A system that lives only in Figma isn’t shipped. Interactive states were documented for implementation, named domain · context · element · state. Engineering received a spec they could read without asking anything back.</p>
+      <p style="font-size: 18px; line-height: 1.65; margin: 0; max-width: 50ch">A system that lives only in Figma isn’t shipped. Interactive states were documented for implementation, named domain · context · element · state.</p>
       <div style="border: 1px solid #E4E7EB; border-radius: 12px; padding: 28px; margin: 32px 0 0">
-        <p style="font-size: 14px; line-height: 1.6; color: #6B6B6B; margin: 0 0 20px">Every token follows the naming convention: <strong style="color: #111111; font-weight: 600">domain · context · element · state</strong>. Values are HSB coordinates tied to a contrast-verified formula. No hex values ship without a passing WCAG AA check.</p>
+        <p style="font-size: 14px; line-height: 1.6; color: #6B6B6B; margin: 0 0 20px">Every token follows the naming convention: <strong style="color: #111111; font-weight: 600">domain · context · element · state</strong>. Values are HSB coordinates tied to a contrast-verified formula. Redesigned components were checked against WCAG AA (4.5:1).</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px">
           <sc-for list="{{ tokens }}" as="t" hint-placeholder-count="6">
             <div style="padding: 16px; background: #F1F4F7; border-radius: 8px">
@@ -692,7 +691,7 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
         </div>
       </div>
       <p style="margin: 12px 0 0; font-size: 12px; color: #8A8A8A">AA* = meets 4.5:1 on intended background</p>
-      <p style="font-size: 18px; line-height: 1.65; margin: 28px 0 0; max-width: 50ch; color: #6B6B6B">Adding a new theme: before, every new theme meant validating all 30 component types individually, with contrast failures caught late in QA. After: change 3 base token values, and all 30 components inherit the update. Contrast follows from the formula rather than manual checks.</p>
+      <p style="font-size: 18px; line-height: 1.65; margin: 28px 0 0; max-width: 50ch; color: #6B6B6B">Adding a new theme: before, every new theme meant validating all 30 component types individually, with contrast failures caught late in QA. After: the system is designed so that changing 3 base token values updates all 30 components. Contrast follows from the formula rather than manual checks.</p>
     </div>
   </section>
 
@@ -721,7 +720,7 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
   <section data-reveal="" style="max-width: 1080px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) clamp(20px, 4vw, 40px) 0">
     <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6D5BB8">Impact</div>
     <h2 style="font-weight: 500; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.2; letter-spacing: -0.022em; margin: 20px 0 0; max-width: 32ch">Expanding the scope addressed the underlying visual-system problem</h2>
-    <p style="font-size: 17px; line-height: 1.65; margin: 20px 0 0; max-width: 62ch; color: #6B6B6B">Session metrics moved in the right direction post-launch. Revenue recovered during the following six months.</p>
+    <p style="font-size: 17px; line-height: 1.65; margin: 20px 0 0; max-width: 62ch; color: #6B6B6B">Revenue recovered during the following six months.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 36px; margin: 48px 0 0">
       <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
         <div style="padding-top: 20px; border-top: 1px solid #E4E7EB">
@@ -736,7 +735,7 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
   <section data-reveal="" style="max-width: 1080px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) clamp(20px, 4vw, 40px) 0">
     <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8A8A">What I learned</div>
     <h2 style="font-weight: 500; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.2; letter-spacing: -0.022em; margin: 20px 0 0">The ask was backgrounds. The problem was the whole system.</h2>
-    <p style="font-size: 18px; line-height: 1.65; margin: 28px 0 0; max-width: 60ch; color: #6B6B6B">I came in to fix backgrounds. The audit surfaced a deeper problem. Expanding the brief was the right call, and the metrics confirmed it.</p>
+    <p style="font-size: 18px; line-height: 1.65; margin: 28px 0 0; max-width: 60ch; color: #6B6B6B">I came in to fix backgrounds. The audit surfaced a deeper problem. Expanding the brief was the right call.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 36px 40px; margin: 48px 0 0">
       <sc-for list="{{ learnings }}" as="l" hint-placeholder-count="4">
         <div>
@@ -769,22 +768,22 @@ html.rsp-leaving body { opacity: 0 !important; transition: opacity 250ms ease; }
 </x-dc>
 <script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200}}">
 const FINDINGS = [
-  { n: 'Finding 01', t: 'CTAs were visually deprioritised by the layout', b: "Buried behind grid noise. Players weren't choosing to ignore them. The layout made them invisible. The revenue problem was a visibility problem." },
-  { n: 'Finding 02', t: 'Puzzle grid contrast ratio: 2.1:1, never measured internally', b: 'Our own guideline was 2.4:1. The game required measurable visual effort before a player completed a single word.' }
+  { n: 'Finding 01', t: 'CTAs were visually deprioritised by the layout', b: "Buried behind grid noise. Players weren't choosing to ignore them. The layout made them invisible." },
+  { n: 'Finding 02', t: 'Puzzle grid contrast ratio: 2.1:1, below our internal guideline of 2.4:1', b: 'The game required measurable visual effort before a player completed a single word.' }
 ];
 const SIGNALS = [
   { n: 'Signal 01', t: 'Board colour changed unpredictably across levels', b: 'The board colour shifted without pattern. Combined with harsh gradients, visual inconsistency created fatigue in longer sessions and broke the sense of a coherent game world.' },
-  { n: 'Signal 02', t: 'One level variant used a red background', b: 'Red as a dominant background signals warning. In a word game requiring sustained focus, it worked against engagement.' },
-  { n: 'Signal 03', t: 'Global colour and game usage patterns shaped the saturation range', b: 'Pattern across the category: low-saturation backgrounds, warm neutrals for chrome, high-saturation accents for reward. This defined our saturation range.' }
+  { n: 'Signal 02', t: 'One level variant used a red background', b: 'A red background clashed with the calm, focused feel of the game.' },
+  { n: 'Signal 03', t: 'Pattern across the category', b: 'Low-saturation backgrounds, warm neutrals for chrome, high-saturation accents for reward. This defined our saturation range.' }
 ];
 const VALIDATED = [
-  { t: 'Reduced background saturation → less visual fatigue', b: 'Lowering board S values reduced competition between background and foreground, keeping gameplay elements readable against shifting backgrounds.' },
+  { t: 'Reduced background saturation so gameplay elements stand out', b: 'Lowering board S values reduced competition between background and foreground, keeping gameplay elements readable against shifting backgrounds.' },
   { t: 'CTA contrast lift', b: 'Bringing CTAs to minimum contrast standards improved their visual prominence in the hierarchy.' },
-  { t: 'Consistent hue → perceived coherence', b: 'Eliminating unpredictable board colour changes produced a coherent game world. Player feedback indicated the board became easier to read.' }
+  { t: 'Consistent hue → perceived coherence', b: 'Eliminating unpredictable board colour changes produced a coherent game world.' }
 ];
 const DECISIONS = [
   { n: 'Decision 01', t: 'Colour architecture', s: 'From five colour sets to six, with consistent country-to-background mapping.',
-    p: 'Five UI colour sets were mapped to background tones without consistent logic, producing contrast ratios as low as 2.08:1 against a 2.4:1 internal guideline.',
+    p: 'Five UI colour sets were mapped to background tones without consistent logic, producing contrast ratios as low as 2.1:1, below our internal guideline of 2.4:1.',
     d: 'Six new colour sets with structured mapping. I rebuilt the colour architecture and documented the rules, tying each set to specific background tones and country progressions.',
     r: 'Applied from first launch, so both new and returning players experienced it. Required thinking about hierarchy across the full country progression, not per screen.',
     o: 'The system provided the rules; individual backgrounds still needed Photoshop adjustments for edge cases. The spec accounted for this explicitly rather than assuming the system would handle everything automatically.' },
@@ -796,7 +795,7 @@ const DECISIONS = [
   { n: 'Decision 03', t: 'Main Puzzle', s: 'White grid → beige tones, rounded shapes, updated art style.',
     p: 'White puzzle and answer grids created eye strain during extended sessions. Square shapes across both information containers and interactive buttons made it harder to distinguish between the two.',
     d: 'Beige-toned grids, rounded answer titles, circular letter tiles, and updated art styles across all buttons. The answer-reveal animation was updated too.',
-    r: 'Rounded shapes create a clear visual distinction between information containers and interactive controls. Competitor research confirmed this as an established mental model. Beige reduces strain for the 35+ audience during extended play.',
+    r: 'Rounded shapes create a clear visual distinction between information containers and interactive controls. Beige is softer than white for long sessions.',
     o: "The W2e button required a copy change ('GET' → 'Get') to fit the new button dimensions: a minor but necessary adjustment driven by the new visual treatment." },
   { n: 'Decision 04', t: 'Pop-ups', s: 'Removing the dark shaded header treatment across all pop-ups.',
     p: 'Pop-ups used a dark shaded background behind title text, a treatment that worked with the old colours but became a visual anomaly against the new UI colour sets.',
@@ -811,7 +810,7 @@ const DECISIONS = [
 ];
 const COMPS = [
   { l: 'Puzzle grid', b: '2.1:1', a: '5.3:1', d: 'Contrast ratio. Target 4.5:1 minimum.' },
-  { l: 'All components', b: 'Fails', a: '4.5:1+', d: 'Colour tokens were applied consistently across redesigned components.' },
+  { l: 'Redesigned components', b: '', a: 'WCAG AA', d: 'Redesigned components were checked against WCAG AA (4.5:1).' },
   { l: 'Monetisation CTA', b: '4th', a: '1st', d: 'Visual hierarchy rank. Was buried behind grid noise.' },
   { l: 'Theme delivery', b: 'Per-screen', a: '3 tokens', d: 'Shared colour tokens were defined to support consistent component styling across the system.' }
 ];
@@ -835,14 +834,14 @@ const CONSTRAINTS = [
 ];
 const STATS = [
   { n: '2×', l: 'Rev/Day recovery', d: 'Rev/Day doubled over the six months following launch, during the broader product recovery period.' },
-  { n: '4.5:1', l: 'Contrast target, redesigned pairs', d: 'All redesigned components target WCAG AA across states and themes.' },
+  { n: '4.5:1', l: 'Contrast target, redesigned pairs', d: 'Redesigned components target WCAG AA across states and themes.' },
   { n: '28', l: 'Days, concept to ship', d: 'Full system designed, tokenised, documented and shipped as the sole designer.' },
   { n: '6', l: 'Colour token categories', d: 'Background, action, game, reward, semantic, and theme tokens, covering every surface in the system.' }
 ];
 const LEARNINGS = [
   { t: 'Fix the constraint, not the output', b: 'Rewriting individual screens produces incremental improvement. Fixing the rule produces a system where every future screen is correct by default.' },
-  { t: 'Quantification ends subjectivity', b: 'Once colour became an HSB coordinate, design reviews stopped being about preference. The question became: does this meet the contract? Everyone worked from the same spec.' },
-  { t: 'Accessibility is a product lever', b: 'WCAG AA wasn’t a compliance exercise. It was the mechanism that made CTAs visible enough to perform. Accessibility and revenue recovery were the same fix.' },
+  { t: 'One shared spec', b: 'Colour values were documented as HSB coordinates, so everyone worked from the same spec.' },
+  { t: 'Accessibility is a product lever', b: 'WCAG AA wasn’t a compliance exercise. It was the mechanism that made CTAs visible enough to perform.' },
   { t: 'What I’d do differently', b: 'Involve QA during system definition, not at handoff. And surface technical constraints at planning. The Quest Center gap was avoidable.' }
 ];
 
